@@ -40,7 +40,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
             final Response response = client.newCall(request).execute();
             final JSONObject responseBody = new JSONObject(response.body().string());
 
-            if (SUCCESS.equals(responseBody.getString(STATUS))) {
+            if (responseBody.getString(STATUS).equals(SUCCESS)) {
                 final JSONArray arr = responseBody.getJSONArray(MESSAGE);
                 final List<String> results = new ArrayList<>(arr.length());
                 for (int i = 0; i < arr.length(); i++) {
@@ -48,10 +48,10 @@ public class DogApiBreedFetcher implements BreedFetcher {
                 }
                 return results;
             } else {
-                throw new BreedNotFoundException("Breed Not Found: " + breed);
+                throw new BreedNotFoundException(breed);
             }
         } catch (IOException | JSONException event) {
-            throw new BreedNotFoundException("Error Fetching Breed: " + breed);
+            throw new BreedNotFoundException(breed);
         }
     }
 }
