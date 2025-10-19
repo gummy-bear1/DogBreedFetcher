@@ -1,5 +1,4 @@
 package dogapi;
-import java.io.IOException;
 import java.util.*;
 
 /**
@@ -17,7 +16,6 @@ public class CachingBreedFetcher implements BreedFetcher {
     private final Map<String, List<String>> map = new HashMap<>();
     private int callsMade = 0;
 
-    // TODO Task 2: Complete this class
     public CachingBreedFetcher(BreedFetcher fetcher) {
         this.fetcher = fetcher;
     }
